@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testflow - Build Verification Portal</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-animation"></div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-robot"></i>
+            <div class="logo-text">
+                <h1>Testflow</h1>
+                <p>Build Verification Portal</p>
+            </div>
+        </div>
+        <div class="theme-switcher">
+            <i class="fa-solid fa-sun"></i>
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider round"></span>
+            </label>
+            <i class="fa-solid fa-moon"></i>
+        </div>
+    </header>
+
+    <main>
+        <!-- MODULE 1: Test Suite Selector -->
+        <section id="suite-selector-view" class="view active">
+            <h2>Select a Test Suite</h2>
+            <div class="build-selector">
+                <label for="build-select"><i class="fa-solid fa-code-branch"></i> Select Release Build:</label>
+                <select name="builds" id="build-select">
+                    <option value="Release-v3.1.0">Release-v3.1.0</option>
+                    <option value="Release-v3.0.5-hotfix">Release-v3.0.5-hotfix</option>
+                    <option value="Release-v3.0.0">Release-v3.0.0</option>
+                    <option value="Release-v2.9.1-stable">Release-v2.9.1-stable</option>
+                </select>
+            </div>
+            <div class="suite-cards">
+                <div class="card" data-suite="Smoke">
+                    <div class="card-header">
+                        <i class="fa-solid fa-smog"></i>
+                        <span class="test-count" data-suite-name="Smoke"></span>
+                    </div>
+                    <h3>Smoke Tests</h3>
+                    <p>Core functionality checks.</p>
+                </div>
+                <div class="card" data-suite="Regression">
+                    <div class="card-header">
+                        <i class="fa-solid fa-vial-circle-check"></i>
+                        <span class="test-count" data-suite-name="Regression"></span>
+                    </div>
+                    <h3>Regression Tests</h3>
+                    <p>Full-suite validation.</p>
+                </div>
+                <div class="card" data-suite="Sanity">
+                    <div class="card-header">
+                        <i class="fa-solid fa-brain"></i>
+                        <span class="test-count" data-suite-name="Sanity"></span>
+                    </div>
+                    <h3>Sanity Tests</h3>
+                    <p>Quick health checks.</p>
+                </div>
+            </div>
+            <button id="start-test-btn" class="hidden">Start Test</button>
+        </section>
+
+        <!-- MODULE 2: Test Execution Simulation -->
+        <section id="execution-view" class="view">
+            <h2 id="execution-title">Running Test Suite...</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+                <span id="progress-text" aria-live="polite">0%</span>
+            </div>
+            <div class="test-cases-container" id="test-cases-list">
+                <!-- Test cases will be dynamically inserted here -->
+                <template id="test-case-template">
+                    <div class="test-case" data-status="pending">
+                        <div class="status-icon"><i class="fa-solid fa-hourglass-start"></i></div>
+                        <span class="test-name"></span>
+                        <span class="test-duration"></span>
+                        <div class="spinner"></div>
+                    </div>
+                </template>
+            </div>
+            <div class="terminal-logs">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-terminal"></i> Live Logs</span>
+                </div>
+                <div class="terminal-body" id="live-logs" role="log" aria-live="polite">
+                    <!-- Logs will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 3: Test Result Dashboard -->
+        <section id="results-view" class="view">
+            <h2>Test Results</h2>
+            <h3 id="results-suite-name"></h3>
+            <p id="results-build-info"></p>
+            <div class="results-summary">
+                <div class="summary-card">
+                    <div class="pie-chart-container">
+                        <!-- Canvas for drawing the pie chart -->
+                        <canvas id="results-pie-chart-canvas" width="200" height="200"></canvas>
+                        <span id="pass-percentage">0%</span>
+                    </div>
+                </div>
+                <div class="summary-details">
+                    <div class="detail-card">
+                        <h4>Total Tests</h4>
+                        <p id="total-tests"><span class="value">0</span> <span class="comparison"></span></p>
+                    </div>
+                    <div class="detail-card passed">
+                        <h4>Passed</h4>
+                        <p id="passed-tests"><span class="value">0</span> <span class="comparison"></span></p>
+                    </div>
+                    <div class="detail-card failed">
+                        <h4>Failed</h4>
+                        <p id="failed-tests"><span class="value">0</span> <span class="comparison"></span></p>
+                    </div>
+                    <div class="detail-card duration">
+                        <h4>Total Duration</h4>
+                        <p id="total-duration"><span class="value">0s</span> <span class="comparison"></span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="results-actions">
+                <div class="accordion">
+                    <button class="accordion-header">
+                        <span><i class="fa-solid fa-list-check"></i> View Test Logs</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="log-controls">
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="passed">Passed</button>
+                                <button class="filter-btn" data-filter="failed">Failed</button>
+                            </div>
+                            <div class="search-bar">
+                                <i class="fa-solid fa-search"></i>
+                                <input type="text" id="log-search" placeholder="Search logs...">
+                            </div>
+                        </div>
+                        <div class="final-logs-container">
+                            <div class="terminal-body" id="final-logs"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button id="download-pdf-btn"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                    <button id="run-again-btn"><i class="fa-solid fa-rotate-right"></i> Run Again</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <!-- PDF Generation Libraries -->
+    <script src="jspdf.umd.min.js" defer onerror="alert('CRITICAL ERROR: jspdf.umd.min.js could not be loaded. Please check the file path and clear your browser cache.')"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js" defer></script>
+</body>
+</html>
